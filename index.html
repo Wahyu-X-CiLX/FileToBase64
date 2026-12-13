@@ -1,874 +1,736 @@
 
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="dark">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WHYZ Encryption</title>
-
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: Arial, sans-serif;
-}
-
-:root {
-    --white: #ffffff;
-    --black: #000000;
-    --gray: #888888;
-    --line: #333333;
-}
-
-body {
-    background: #000000;
-    color: white;
-    min-height: 100vh;
-    padding: 20px;
-}
-
-.container {
-    width: 100%;
-    max-width: 850px;
-    margin: auto;
-}
-
-header {
-    text-align: center;
-    padding: 35px 10px;
-}
-
-.logo {
-    font-size: 38px;
-    font-weight: 900;
-    letter-spacing: 5px;
-    color: white;
-    text-shadow: 0 0 12px white,
-                 0 0 30px #999;
-}
-
-header p {
-    font-size: 11px;
-    letter-spacing: 3px;
-    color: #999;
-    margin-top: 10px;
-}
-
-.security {
-    display: inline-block;
-    border: 1px solid white;
-    padding: 8px 15px;
-    border-radius: 30px;
-    font-size: 10px;
-    margin-top: 18px;
-    box-shadow: 0 0 12px #ffffff33;
-}
-
-.tabs {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin-bottom: 20px;
-}
-
-.tab {
-    background: #111;
-    color: white;
-    border: 1px solid #444;
-    border-radius: 12px;
-    padding: 18px 8px;
-    cursor: pointer;
-    transition: .3s;
-}
-
-.tab.active {
-    border-color: white;
-    box-shadow: 0 0 15px #ffffff55;
-    background: #202020;
-}
-
-.tab strong {
-    display: block;
-    margin-bottom: 7px;
-    font-size: 15px;
-}
-
-.tab span {
-    font-size: 11px;
-    color: #999;
-}
-
-.panel {
-    background: #101010;
-    border: 1px solid #333;
-    border-radius: 16px;
-    padding: 25px;
-    box-shadow: 0 0 20px #ffffff0a;
-}
-
-.panel h2 {
-    font-size: 20px;
-    margin-bottom: 8px;
-}
-
-.description {
-    font-size: 12px;
-    color: #999;
-    margin-bottom: 25px;
-    line-height: 1.6;
-}
-
-.upload {
-    border: 2px dashed #555;
-    border-radius: 12px;
-    min-height: 155px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    cursor: pointer;
-    padding: 20px;
-    transition: .3s;
-}
-
-.upload:hover {
-    border-color: white;
-    box-shadow: 0 0 15px #ffffff22;
-}
-
-.upload .icon {
-    font-size: 35px;
-    margin-bottom: 12px;
-}
-
-.upload strong {
-    font-size: 13px;
-}
-
-.upload small {
-    color: #888;
-    margin-top: 8px;
-    font-size: 11px;
-}
-
-input[type=file] {
-    display: none;
-}
-
-.file-info {
-    margin-top: 15px;
-    background: #1c1c1c;
-    padding: 13px;
-    border-radius: 9px;
-    font-size: 12px;
-    color: #ccc;
-    overflow-wrap: anywhere;
-}
-
-.field {
-    margin-top: 20px;
-}
-
-.field label {
-    display: block;
-    font-size: 12px;
-    margin-bottom: 10px;
-    color: #ccc;
-}
-
-.field input {
-    width: 100%;
-    background: #050505;
-    border: 1px solid #444;
-    border-radius: 9px;
-    color: white;
-    padding: 15px;
-    outline: none;
-    font-size: 13px;
-}
-
-.field input:focus {
-    border-color: white;
-    box-shadow: 0 0 10px #ffffff33;
-}
-
-button.action {
-    width: 100%;
-    padding: 16px;
-    margin-top: 25px;
-    border: 1px solid white;
-    border-radius: 9px;
-    background: white;
-    color: black;
-    font-weight: bold;
-    letter-spacing: 2px;
-    cursor: pointer;
-    transition: .3s;
-}
-
-button.action:hover {
-    background: black;
-    color: white;
-    box-shadow: 0 0 20px #ffffff66;
-}
-
-button:disabled {
-    opacity: .5;
-    cursor: not-allowed;
-}
-
-.status {
-    margin-top: 20px;
-    padding: 15px;
-    border-radius: 9px;
-    background: #181818;
-    border: 1px solid #333;
-    font-size: 12px;
-    color: #ccc;
-    line-height: 1.7;
-    overflow-wrap: anywhere;
-}
-
-.status.success {
-    border-color: #fff;
-    color: white;
-}
-
-.status.error {
-    border-color: #999;
-    color: #ddd;
-}
-
-.progress {
-    height: 5px;
-    background: #333;
-    border-radius: 10px;
-    margin-top: 15px;
-    overflow: hidden;
-    display: none;
-}
-
-.progress div {
-    height: 100%;
-    width: 100%;
-    background: white;
-    box-shadow: 0 0 10px white;
-    animation: loading 1.5s infinite;
-    transform-origin: left;
-}
-
-@keyframes loading {
-    0% { transform: scaleX(.05); }
-    50% { transform: scaleX(.7); }
-    100% { transform: scaleX(1); }
-}
-
-.hidden {
-    display: none;
-}
-
-footer {
-    text-align: center;
-    color: #555;
-    font-size: 10px;
-    padding: 30px 5px;
-    letter-spacing: 2px;
-}
-
-@media(max-width:500px) {
-    body { padding: 12px; }
-    .panel { padding: 18px; }
-    .logo { font-size: 30px; }
-}
-</style>
-</head>
-
-<body>
-
-<div class="container">
-
-<header>
-    <div class="logo">WHYZ</div>
-    <p>ADVANCED FILE ENCRYPTION</p>
-    <div class="security">
-        AES-256-GCM SECURITY SYSTEM
-    </div>
-</header>
-
-<div class="tabs">
-    <button class="tab active" id="encryptTab"
-        onclick="switchMode('encrypt')">
-        <strong>🔒 ENCRYPT</strong>
-        <span>Convert to .whyz</span>
-    </button>
-
-    <button class="tab" id="decryptTab"
-        onclick="switchMode('decrypt')">
-        <strong>🔓 DECRYPT</strong>
-        <span>Restore original file</span>
-    </button>
-</div>
-
-<div class="panel">
-
-<!-- ENCRYPT PANEL -->
-
-<section id="encryptPanel">
-
-    <h2>ENCRYPT FILE</h2>
-
-    <p class="description">
-        Pilih file apa saja untuk diubah menjadi
-        format terenkripsi WHYZ.
-    </p>
-
-    <label class="upload" for="encryptFile">
-        <div class="icon">📁</div>
-        <strong>SELECT FILE TO ENCRYPT</strong>
-        <small>Klik untuk memilih file</small>
-    </label>
-
-    <input type="file" id="encryptFile">
-
-    <div id="encryptInfo" class="file-info">
-        Belum ada file dipilih.
-    </div>
-
-    <div class="field">
-        <label>ENCRYPTION PASSWORD</label>
-        <input type="password" id="encryptPassword"
-            placeholder="Masukkan password rahasia">
-    </div>
-
-    <div class="field">
-        <label>CONFIRM PASSWORD</label>
-        <input type="password" id="confirmPassword"
-            placeholder="Ulangi password">
-    </div>
-
-    <button class="action" id="encryptButton"
-        onclick="encryptFile()">
-        ENCRYPT TO WHYZ
-    </button>
-
-</section>
-
-<!-- DECRYPT PANEL -->
-
-<section id="decryptPanel" class="hidden">
-
-    <h2>DECRYPT FILE</h2>
-
-    <p class="description">
-        Masukkan file WHYZ dan password yang digunakan
-        saat proses enkripsi untuk mengembalikan file.
-    </p>
-
-    <label class="upload" for="decryptFile">
-        <div class="icon">🔐</div>
-        <strong>SELECT WHYZ FILE</strong>
-        <small>Pilih file berekstensi .whyz</small>
-    </label>
-
-    <input type="file" id="decryptFile"
-        accept=".whyz">
-
-    <div id="decryptInfo" class="file-info">
-        Belum ada file dipilih.
-    </div>
-
-    <div class="field">
-        <label>DECRYPTION PASSWORD</label>
-        <input type="password" id="decryptPassword"
-            placeholder="Masukkan password">
-    </div>
-
-    <button class="action" id="decryptButton"
-        onclick="decryptFile()">
-        DECRYPT WHYZ FILE
-    </button>
-
-</section>
-
-<div class="progress" id="progress">
-    <div></div>
-</div>
-
-<div class="status" id="status">
-    SYSTEM READY. Silakan pilih fungsi.
-</div>
-
-</div>
-
-<footer>
-    WHYZ ENCRYPTION SYSTEM © 2026
-    <br><br>
-    YOUR FILE. YOUR SECURITY.
-</footer>
-
-</div>
-
-<script>
-
-// ====================================
-// WHYZ ENCRYPTION CORE
-// AES-256-GCM + PBKDF2
-// ====================================
-
-const MAGIC = new TextEncoder().encode("WHYZ1");
-
-const ITERATIONS = 310000;
-
-let selectedEncryptFile = null;
-let selectedDecryptFile = null;
-
-// UI ELEMENTS
-
-const $ = id => document.getElementById(id);
-
-function switchMode(mode) {
-
-    $("encryptPanel").classList.toggle(
-        "hidden", mode !== "encrypt"
-    );
-
-    $("decryptPanel").classList.toggle(
-        "hidden", mode !== "decrypt"
-    );
-
-    $("encryptTab").classList.toggle(
-        "active", mode === "encrypt"
-    );
-
-    $("decryptTab").classList.toggle(
-        "active", mode === "decrypt"
-    );
-
-    showStatus("SYSTEM READY.", "");
-
-}
-
-// STATUS
-
-function showStatus(message, type = "") {
-
-    $("status").className = "status " + type;
-    $("status").textContent = message;
-
-}
-
-function setLoading(active, mode) {
-
-    $("progress").style.display =
-        active ? "block" : "none";
-
-    $("encryptButton").disabled = active;
-    $("decryptButton").disabled = active;
-
-    if (active) {
-        showStatus(
-            mode === "encrypt"
-            ? "ENCRYPTING FILE... PLEASE WAIT."
-            : "DECRYPTING FILE... PLEASE WAIT."
-        );
-    }
-
-}
-
-// CRYPTO KEY GENERATOR
-
-async function deriveKey(password, salt) {
-
-    const encoder = new TextEncoder();
-
-    const passwordKey = await crypto.subtle.importKey(
-        "raw",
-        encoder.encode(password),
-        "PBKDF2",
-        false,
-        ["deriveKey"]
-    );
-
-    return await crypto.subtle.deriveKey(
-        {
-            name: "PBKDF2",
-            salt: salt,
-            iterations: ITERATIONS,
-            hash: "SHA-256"
-        },
-        passwordKey,
-        {
-            name: "AES-GCM",
-            length: 256
-        },
-        false,
-        ["encrypt", "decrypt"]
-    );
-
-}
-
-// SAFE DOWNLOAD
-
-function downloadBlob(blob, filename) {
-
-    const url = URL.createObjectURL(blob);
-
-    const a = document.createElement("a");
-
-    a.href = url;
-    a.download = filename;
-
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-
-    setTimeout(() => URL.revokeObjectURL(url), 60000);
-
-}
-
-// FILE SELECTION
-
-$("encryptFile").addEventListener("change", e => {
-
-    selectedEncryptFile = e.target.files[0];
-
-    $("encryptInfo").textContent =
-        selectedEncryptFile
-        ? "FILE: " + selectedEncryptFile.name +
-          " | SIZE: " +
-          formatSize(selectedEncryptFile.size)
-        : "Belum ada file dipilih.";
-
-});
-
-$("decryptFile").addEventListener("change", e => {
-
-    selectedDecryptFile = e.target.files[0];
-
-    $("decryptInfo").textContent =
-        selectedDecryptFile
-        ? "FILE: " + selectedDecryptFile.name +
-          " | SIZE: " +
-          formatSize(selectedDecryptFile.size)
-        : "Belum ada file dipilih.";
-
-});
-
-function formatSize(bytes) {
-
-    if (bytes < 1024) return bytes + " B";
-
-    if (bytes < 1024 * 1024)
-        return (bytes / 1024).toFixed(2) + " KB";
-
-    if (bytes < 1024 * 1024 * 1024)
-        return (bytes / 1024 / 1024).toFixed(2) + " MB";
-
-    return (bytes / 1024 / 1024 / 1024).toFixed(2) + " GB";
-
-}
-
-// ====================================
-// ENCRYPT FUNCTION
-// ====================================
-
-async function encryptFile() {
-
-    const file = selectedEncryptFile;
-
-    const password = $("encryptPassword").value;
-    const confirm = $("confirmPassword").value;
-
-    if (!file) {
-        showStatus("ERROR: Pilih file terlebih dahulu.", "error");
-        return;
-    }
-
-    if (!password || password.length < 12) {
-        showStatus(
-            "ERROR: Password minimal 12 karakter.",
-            "error"
-        );
-        return;
-    }
-
-    if (password !== confirm) {
-        showStatus(
-            "ERROR: Password konfirmasi tidak cocok.",
-            "error"
-        );
-        return;
-    }
-
-    if (!crypto.subtle) {
-        showStatus(
-            "ERROR: Web Crypto membutuhkan HTTPS atau localhost.",
-            "error"
-        );
-        return;
-    }
-
-    setLoading(true, "encrypt");
-
-    try {
-
-        const salt = crypto.getRandomValues(
-            new Uint8Array(16)
-        );
-
-        const iv = crypto.getRandomValues(
-            new Uint8Array(12)
-        );
-
-        const key = await deriveKey(password, salt);
-
-        // Original file metadata ikut dienkripsi.
-
-        const metadata = JSON.stringify({
-            name: file.name,
-            type: file.type || "application/octet-stream",
-            lastModified: file.lastModified
-        });
-
-        const metadataBytes =
-            new TextEncoder().encode(metadata);
-
-        const fileBytes =
-            new Uint8Array(await file.arrayBuffer());
-
-        const plainData = new Uint8Array(
-            4 + metadataBytes.length + fileBytes.length
-        );
-
-        const view = new DataView(
-            plainData.buffer
-        );
-
-        view.setUint32(0, metadataBytes.length);
-
-        plainData.set(metadataBytes, 4);
-
-        plainData.set(
-            fileBytes,
-            4 + metadataBytes.length
-        );
-
-        const encrypted = await crypto.subtle.encrypt(
-            {
-                name: "AES-GCM",
-                iv: iv,
-                additionalData: MAGIC,
-                tagLength: 128
-            },
-            key,
-            plainData
-        );
-
-        // FORMAT:
-        // WHYZ1 + SALT + IV + CIPHERTEXT
-
-        const output = new Uint8Array(
-            5 + 16 + 12 + encrypted.byteLength
-        );
-
-        output.set(MAGIC, 0);
-        output.set(salt, 5);
-        output.set(iv, 21);
-
-        output.set(
-            new Uint8Array(encrypted),
-            33
-        );
-
-        const blob = new Blob(
-            [output],
-            { type: "application/octet-stream" }
-        );
-
-        const outputName = file.name + ".whyz";
-
-        downloadBlob(blob, outputName);
-
-        showStatus(
-            "SUCCESS! FILE BERHASIL DIENKRIPSI." +
-            "\n\nOriginal: " + file.name +
-            "\nEncrypted: " + outputName +
-            "\nSize: " + formatSize(blob.size) +
-            "\nAlgorithm: AES-256-GCM" +
-            "\n\nSimpan password Anda. Tanpa password, file tidak dapat dipulihkan.",
-            "success"
-        );
-
-    } catch (error) {
-
-        console.error(error);
-
-        showStatus(
-            "ENCRYPTION FAILED: " + error.message,
-            "error"
-        );
-
-    } finally {
-
-        setLoading(false);
-
-    }
-
-}
-
-// ====================================
-// DECRYPT FUNCTION
-// ====================================
-
-async function decryptFile() {
-
-    const file = selectedDecryptFile;
-
-    const password = $("decryptPassword").value;
-
-    if (!file) {
-        showStatus(
-            "ERROR: Pilih file WHYZ terlebih dahulu.",
-            "error"
-        );
-        return;
-    }
-
-    if (!password) {
-        showStatus(
-            "ERROR: Password belum diisi.",
-            "error"
-        );
-        return;
-    }
-
-    if (!crypto.subtle) {
-        showStatus(
-            "ERROR: Web Crypto membutuhkan HTTPS atau localhost.",
-            "error"
-        );
-        return;
-    }
-
-    setLoading(true, "decrypt");
-
-    try {
-
-        const buffer = new Uint8Array(
-            await file.arrayBuffer()
-        );
-
-        // VALIDATE FILE HEADER
-
-        if (
-            buffer.length < 50 ||
-            !MAGIC.every((byte, i) => buffer[i] === byte)
-        ) {
-            throw new Error(
-                "File bukan format WHYZ yang valid."
-            );
-        }
-
-        const salt = buffer.slice(5, 21);
-        const iv = buffer.slice(21, 33);
-        const ciphertext = buffer.slice(33);
-
-        const key = await deriveKey(password, salt);
-
-        // AUTHENTICATED DECRYPTION
-
-        const decrypted = await crypto.subtle.decrypt(
-            {
-                name: "AES-GCM",
-                iv: iv,
-                additionalData: MAGIC,
-                tagLength: 128
-            },
-            key,
-            ciphertext
-        );
-
-        const plain = new Uint8Array(decrypted);
-
-        if (plain.length < 4) {
-            throw new Error("Data file rusak.");
-        }
-
-        const view = new DataView(
-            plain.buffer,
-            plain.byteOffset,
-            plain.byteLength
-        );
-
-        const metadataLength = view.getUint32(0);
-
-        if (
-            metadataLength > plain.length - 4
-        ) {
-            throw new Error("Metadata file tidak valid.");
-        }
-
-        const metadata = JSON.parse(
-            new TextDecoder().decode(
-                plain.slice(4, 4 + metadataLength)
-            )
-        );
-
-        if (
-            typeof metadata.name !== "string" ||
-            metadata.name.length === 0 ||
-            metadata.name.length > 255 ||
-            /[\/\\\x00-\x1f]/.test(metadata.name) ||
-            typeof metadata.type !== "string"
-        ) {
-            throw new Error("Metadata file tidak aman.");
-        }
-
-        const originalData = plain.slice(
-            4 + metadataLength
-        );
-
-        const blob = new Blob(
-            [originalData],
-            {
-                type: metadata.type ||
-                "application/octet-stream"
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generator URL Base64 Universal</title>
+    <!-- Memuat Tailwind CSS untuk styling modern dan responsif -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Memuat Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        pureblack: '#000000',
+                    }
+                }
             }
-        );
+        }
+    </script>
+</head>
+<body class="bg-[#000000] text-white font-sans min-h-screen relative overflow-x-hidden selection:bg-white/25 selection:text-white flex flex-col">
 
-        downloadBlob(blob, metadata.name);
+    <!-- Efek Cahaya Ambient Putih Lembut di Latar Belakang Hitam Pekat -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+        <div class="absolute -top-40 -left-40 w-96 h-96 bg-white/[0.04] rounded-full blur-[120px]"></div>
+        <div class="absolute top-1/3 -right-40 w-[500px] h-[500px] bg-white/[0.03] rounded-full blur-[150px]"></div>
+        <div class="absolute -bottom-40 left-1/3 w-96 h-96 bg-white/[0.035] rounded-full blur-[120px]"></div>
+    </div>
 
-        showStatus(
-            "SUCCESS! FILE BERHASIL DIPULIHKAN." +
-            "\n\nOriginal File: " + metadata.name +
-            "\nFile Size: " + formatSize(blob.size) +
-            "\nStatus: DECRYPTED" +
-            "\n\nFile berhasil dikembalikan ke format aslinya.",
-            "success"
-        );
+    <!-- Kontainer Utama -->
+    <main class="relative z-10 flex-grow w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+        
+        <!-- Header Aplikasi -->
+        <header class="text-center mb-10">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.06] backdrop-blur-md border border-white/[0.15] text-xs font-medium text-neutral-300 mb-4 shadow-lg">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span>100% Client-Side &bull; Privasi Terjamin</span>
+            </div>
+            <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight bg-gradient-to-b from-white via-white to-neutral-400 bg-clip-text text-transparent">
+                Generator URL Base64
+            </h1>
+            <p class="mt-3 text-sm sm:text-base text-neutral-400 max-w-2xl mx-auto leading-relaxed">
+                Ubah file apa saja (gambar, audio, video, PDF, arsip, maupun dokumen) menjadi string Base64 atau Data URL siap pakai secara instan langsung di browser Anda.
+            </p>
+        </header>
 
-    } catch (error) {
+        <!-- Area Unggah (Drag & Drop) -->
+        <section id="dropZoneSection" class="transition-all duration-300">
+            <div id="dropZone" 
+                 tabindex="0"
+                 role="button"
+                 aria-label="Klik atau seret file ke sini untuk mengunggah"
+                 class="group relative w-full rounded-3xl bg-white/[0.05] hover:bg-white/[0.08] backdrop-blur-xl border-2 border-dashed border-white/[0.18] hover:border-white/40 transition-all duration-300 p-8 sm:p-14 text-center cursor-pointer shadow-[0_8px_32px_rgba(255,255,255,0.03)] focus:outline-none focus:ring-2 focus:ring-white/40">
+                
+                <input type="file" id="fileInput" class="hidden" />
+                
+                <div class="flex flex-col items-center justify-center space-y-4 pointer-events-none">
+                    <!-- Ikon Upload dengan Glass Container -->
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white/[0.07] border border-white/[0.15] flex items-center justify-center group-hover:scale-105 group-hover:bg-white/[0.12] transition-all duration-300 shadow-inner">
+                        <svg class="w-8 h-8 sm:w-10 sm:h-10 text-white/90" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
+                        </svg>
+                    </div>
 
-        console.error(error);
+                    <div class="space-y-1.5">
+                        <p class="text-lg sm:text-xl font-semibold text-white">
+                            Seret & lepas file Anda di sini
+                        </p>
+                        <p class="text-sm text-neutral-400">
+                            atau <span class="text-white underline decoration-white/40 underline-offset-4 font-medium">klik untuk memilih file</span> dari perangkat Anda
+                        </p>
+                    </div>
 
-        showStatus(
-            "DECRYPTION FAILED!" +
-            "\n\nPassword salah, file rusak, atau format tidak valid." +
-            "\nFile asli tidak berhasil dipulihkan.",
-            "error"
-        );
+                    <div class="pt-2 flex flex-wrap items-center justify-center gap-2 text-xs text-neutral-400">
+                        <span class="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.1]">Gambar (PNG, JPG, SVG, WEBP)</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.1]">Media (MP3, MP4, WAV)</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.1]">Dokumen (PDF, JSON, TXT, ZIP)</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.1]">Semua Ekstensi</span>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-    } finally {
+        <!-- Indikator Progress / Loading -->
+        <section id="progressSection" class="hidden mt-6">
+            <div class="rounded-2xl bg-white/[0.06] backdrop-blur-xl border border-white/[0.15] p-6 shadow-xl">
+                <div class="flex items-center justify-between mb-2.5">
+                    <div class="flex items-center gap-3">
+                        <svg class="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                        </svg>
+                        <span id="progressStatus" class="text-sm font-medium text-white">Membaca & mengonversi file...</span>
+                    </div>
+                    <span id="progressPercent" class="text-sm font-mono font-semibold text-neutral-300">0%</span>
+                </div>
+                <div class="w-full h-2 bg-white/[0.1] rounded-full overflow-hidden">
+                    <div id="progressBar" class="h-full bg-white rounded-full transition-all duration-150" style="width: 0%"></div>
+                </div>
+            </div>
+        </section>
 
-        setLoading(false);
+        <!-- Bagian Hasil Konversi (Tersembunyi sebelum file diunggah) -->
+        <section id="resultSection" class="hidden space-y-6 mt-2">
+            
+            <!-- Peringatan Ramah untuk File Besar (> 10MB) -->
+            <div id="largeFileWarning" class="hidden rounded-2xl bg-amber-500/10 backdrop-blur-xl border border-amber-400/30 p-4 flex items-start gap-3.5 text-amber-200">
+                <svg class="w-6 h-6 text-amber-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+                </svg>
+                <div class="text-xs sm:text-sm leading-relaxed">
+                    <strong class="font-semibold text-amber-100 block mb-0.5">Perhatian: Ukuran File Cukup Besar (&gt;10 MB)</strong>
+                    Untuk menjaga performa browser agar tidak lambat atau hang, pratinjau teks di dalam kotak di bawah ini dipotong sebagian. Namun, tombol <strong>"Salin"</strong> dan <strong>"Unduh .txt"</strong> tetap memproses 100% data lengkap secara utuh.
+                </div>
+            </div>
 
-    }
+            <!-- Bar Atas: Informasi Metadata File & Tombol Reset -->
+            <div class="rounded-3xl bg-white/[0.06] backdrop-blur-xl border border-white/[0.15] p-5 sm:p-6 shadow-2xl">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-white/[0.12]">
+                    <div class="flex items-center gap-3.5 min-w-0">
+                        <div class="w-11 h-11 rounded-2xl bg-white/[0.1] border border-white/[0.15] flex items-center justify-center shrink-0">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+                            </svg>
+                        </div>
+                        <div class="min-w-0">
+                            <h2 id="metaFileName" class="text-base sm:text-lg font-semibold text-white truncate" title="Nama File">nama_file.ext</h2>
+                            <p class="text-xs text-neutral-400">File berhasil dikonversi ke Base64</p>
+                        </div>
+                    </div>
 
-}
+                    <button id="resetBtn" type="button" 
+                            class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white/[0.08] hover:bg-red-500/20 text-neutral-200 hover:text-red-200 border border-white/[0.15] hover:border-red-400/40 text-xs sm:text-sm font-medium transition-all duration-200 shrink-0 cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+                        </svg>
+                        <span>Reset / File Baru</span>
+                    </button>
+                </div>
 
-</script>
+                <!-- Grid Metadata -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-5">
+                    <div class="rounded-2xl bg-white/[0.04] border border-white/[0.1] p-3.5">
+                        <span class="block text-[11px] uppercase tracking-wider text-neutral-400 mb-1">Tipe MIME</span>
+                        <span id="metaMimeType" class="font-mono text-xs sm:text-sm font-medium text-white break-all">-</span>
+                    </div>
+                    <div class="rounded-2xl bg-white/[0.04] border border-white/[0.1] p-3.5">
+                        <span class="block text-[11px] uppercase tracking-wider text-neutral-400 mb-1">Ukuran File Asli</span>
+                        <span id="metaOriginalSize" class="font-mono text-xs sm:text-sm font-medium text-white">-</span>
+                    </div>
+                    <div class="rounded-2xl bg-white/[0.04] border border-white/[0.1] p-3.5">
+                        <span class="block text-[11px] uppercase tracking-wider text-neutral-400 mb-1">Ukuran String Base64</span>
+                        <span id="metaBase64Size" class="font-mono text-xs sm:text-sm font-medium text-white">-</span>
+                    </div>
+                </div>
+            </div>
 
+            <!-- Panel Pratinjau Otomatis (Muncul jika file gambar, audio, video, atau teks) -->
+            <div id="previewCard" class="hidden rounded-3xl bg-white/[0.06] backdrop-blur-xl border border-white/[0.15] p-5 sm:p-6 shadow-2xl">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-white"></span>
+                        <h3 class="text-sm sm:text-base font-semibold text-white">Pratinjau File</h3>
+                    </div>
+                    <span id="previewBadge" class="text-xs px-2.5 py-1 rounded-lg bg-white/[0.08] border border-white/[0.12] text-neutral-300 font-mono">Preview</span>
+                </div>
+                
+                <div id="previewContainer" class="w-full rounded-2xl bg-black/60 border border-white/[0.12] p-4 flex items-center justify-center overflow-hidden min-h-[140px]">
+                    <!-- Konten pratinjau dirender secara dinamis via JavaScript -->
+                </div>
+            </div>
+
+            <!-- Panel Output & Pilihan Format -->
+            <div class="rounded-3xl bg-white/[0.06] backdrop-blur-xl border border-white/[0.15] p-5 sm:p-6 shadow-2xl space-y-5">
+                
+                <!-- Pilihan Format Output -->
+                <div>
+                    <label class="block text-xs font-medium uppercase tracking-wider text-neutral-400 mb-3">
+                        Pilih Format Output
+                    </label>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" role="group" aria-label="Pilihan Format Output">
+                        <button type="button" data-format="dataurl" class="format-btn active px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium border transition-all duration-200 text-center cursor-pointer bg-white text-black border-white shadow-[0_0_20px_rgba(255,255,255,0.2)]">
+                            Data URL Lengkap
+                        </button>
+                        <button type="button" data-format="raw" class="format-btn px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium border transition-all duration-200 text-center cursor-pointer bg-white/[0.05] text-neutral-300 border-white/[0.15] hover:bg-white/[0.1] hover:text-white">
+                            Raw Base64 Saja
+                        </button>
+                        <button type="button" data-format="html" class="format-btn px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium border transition-all duration-200 text-center cursor-pointer bg-white/[0.05] text-neutral-300 border-white/[0.15] hover:bg-white/[0.1] hover:text-white">
+                            Tag HTML Siap Pakai
+                        </button>
+                        <button type="button" data-format="css" class="format-btn px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium border transition-all duration-200 text-center cursor-pointer bg-white/[0.05] text-neutral-300 border-white/[0.15] hover:bg-white/[0.1] hover:text-white">
+                            CSS Background URL
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Header Textarea & Tombol Aksi -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+                    <div>
+                        <h3 id="outputTitle" class="text-sm sm:text-base font-semibold text-white">Hasil Data URL</h3>
+                        <p id="outputDesc" class="text-xs text-neutral-400">Siap ditempel pada atribut src, href, atau API payload.</p>
+                    </div>
+
+                    <div class="flex items-center gap-2.5">
+                        <!-- Tombol Unduh .txt -->
+                        <button id="downloadTxtBtn" type="button" 
+                                class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white/[0.08] hover:bg-white/[0.16] text-white border border-white/[0.18] text-xs sm:text-sm font-medium transition-all duration-200 cursor-pointer">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+                            </svg>
+                            <span>Unduh .txt</span>
+                        </button>
+
+                        <!-- Tombol Salin (Copy) -->
+                        <button id="copyBtn" type="button" 
+                                class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-white hover:bg-neutral-200 text-black font-semibold text-xs sm:text-sm transition-all duration-200 shadow-[0_0_20px_rgba(255,255,255,0.25)] cursor-pointer">
+                            <svg id="copyIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 01-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 011.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 00-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 01-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 00-3.375-3.375h-1.5a1.125 1.125 0 01-1.125-1.125v-1.5a3.375 3.375 0 00-3.375-3.375H9.75" />
+                            </svg>
+                            <span id="copyBtnText">Salin Kode</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Kotak Teks Output Base64 -->
+                <div class="relative">
+                    <textarea id="outputTextarea" 
+                              readonly 
+                              rows="8" 
+                              aria-label="Hasil konversi Base64"
+                              class="w-full rounded-2xl bg-black/70 border border-white/[0.15] focus:border-white/40 focus:outline-none p-4 font-mono text-xs sm:text-sm text-neutral-200 leading-relaxed resize-y selection:bg-white selection:text-black"></textarea>
+                    
+                    <div class="mt-2 flex items-center justify-between text-[11px] text-neutral-400">
+                        <span id="charCountInfo">0 karakter</span>
+                        <span>Diproses secara lokal di perangkat Anda</span>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 w-full max-w-5xl mx-auto px-4 py-6 text-center border-t border-white/[0.08] text-xs text-neutral-500">
+        <p>Semua proses konversi dilakukan 100% di sisi klien (browser). Tidak ada file yang dikirim atau disimpan ke server mana pun.</p>
+    </footer>
+
+    <!-- Notifikasi Toast Melayang -->
+    <div id="toast" role="status" aria-live="polite" 
+         class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300 ease-out">
+        <div class="flex items-center gap-3 px-4 py-3 rounded-2xl bg-white/15 backdrop-blur-2xl border border-white/25 text-white shadow-[0_10px_40px_rgba(0,0,0,0.8)]">
+            <div id="toastIcon" class="w-6 h-6 rounded-full bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-300 shrink-0">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                </svg>
+            </div>
+            <span id="toastMessage" class="text-xs sm:text-sm font-medium">Berhasil disalin ke clipboard!</span>
+        </div>
+    </div>
+
+    <!-- Logika JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Referensi Elemen DOM
+            const dropZoneSection = document.getElementById('dropZoneSection');
+            const dropZone = document.getElementById('dropZone');
+            const fileInput = document.getElementById('fileInput');
+            
+            const progressSection = document.getElementById('progressSection');
+            const progressBar = document.getElementById('progressBar');
+            const progressPercent = document.getElementById('progressPercent');
+            const progressStatus = document.getElementById('progressStatus');
+            
+            const resultSection = document.getElementById('resultSection');
+            const largeFileWarning = document.getElementById('largeFileWarning');
+            
+            const metaFileName = document.getElementById('metaFileName');
+            const metaMimeType = document.getElementById('metaMimeType');
+            const metaOriginalSize = document.getElementById('metaOriginalSize');
+            const metaBase64Size = document.getElementById('metaBase64Size');
+            
+            const previewCard = document.getElementById('previewCard');
+            const previewBadge = document.getElementById('previewBadge');
+            const previewContainer = document.getElementById('previewContainer');
+            
+            const formatButtons = document.querySelectorAll('.format-btn');
+            const outputTitle = document.getElementById('outputTitle');
+            const outputDesc = document.getElementById('outputDesc');
+            const outputTextarea = document.getElementById('outputTextarea');
+            const charCountInfo = document.getElementById('charCountInfo');
+            
+            const copyBtn = document.getElementById('copyBtn');
+            const copyBtnText = document.getElementById('copyBtnText');
+            const downloadTxtBtn = document.getElementById('downloadTxtBtn');
+            const resetBtn = document.getElementById('resetBtn');
+            
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+
+            // State Aplikasi
+            let currentState = {
+                fileName: '',
+                mimeType: '',
+                originalSize: 0,
+                dataUrl: '',
+                rawBase64: '',
+                activeFormat: 'dataurl', // 'dataurl' | 'raw' | 'html' | 'css'
+                isLargeFile: false
+            };
+
+            const MAX_PREVIEW_CHARS = 150000; // Batas karakter di textarea agar browser tidak lag
+            const LARGE_FILE_THRESHOLD = 10 * 1024 * 1024; // 10 MB
+            let toastTimeout = null;
+
+            // Fungsi Utilitas: Format Ukuran Byte ke Satuan yang Mudah Dibaca
+            function formatBytes(bytes, decimals = 2) {
+                if (!+bytes) return '0 Bytes';
+                const k = 1024;
+                const dm = decimals < 0 ? 0 : decimals;
+                const sizes = ['Bytes', 'KB', 'MB', 'GB', 'TB'];
+                const i = Math.floor(Math.log(bytes) / Math.log(k));
+                return `${parseFloat((bytes / Math.pow(k, i)).toFixed(dm))} ${sizes[i]}`;
+            }
+
+            // Fungsi Utilitas: Menampilkan Notifikasi Toast
+            function showToast(message) {
+                toastMessage.textContent = message;
+                toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+                toast.classList.add('translate-y-0', 'opacity-100');
+
+                if (toastTimeout) clearTimeout(toastTimeout);
+                toastTimeout = setTimeout(() => {
+                    toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+                    toast.classList.remove('translate-y-0', 'opacity-100');
+                }, 3000);
+            }
+
+            // Fungsi Utilitas: Escape HTML untuk keamanan render teks
+            function escapeHtml(unsafe) {
+                return unsafe
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;")
+                    .replace(/'/g, "&#039;");
+            }
+
+            // Event Listener Area Drag & Drop dan Klik
+            dropZone.addEventListener('click', () => fileInput.click());
+            dropZone.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    fileInput.click();
+                }
+            });
+
+            ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+                dropZone.addEventListener(eventName, (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                }, false);
+            });
+
+            ['dragenter', 'dragover'].forEach(eventName => {
+                dropZone.addEventListener(eventName, () => {
+                    dropZone.classList.add('bg-white/[0.12]', 'border-white/60', 'scale-[1.01]');
+                }, false);
+            });
+
+            ['dragleave', 'drop'].forEach(eventName => {
+                dropZone.addEventListener(eventName, () => {
+                    dropZone.classList.remove('bg-white/[0.12]', 'border-white/60', 'scale-[1.01]');
+                }, false);
+            });
+
+            dropZone.addEventListener('drop', (e) => {
+                const files = e.dataTransfer.files;
+                if (files && files.length > 0) {
+                    processFile(files[0]);
+                }
+            });
+
+            fileInput.addEventListener('change', (e) => {
+                if (e.target.files && e.target.files.length > 0) {
+                    processFile(e.target.files[0]);
+                }
+            });
+
+            // Fungsi Utama: Memproses File dengan FileReader API
+            function processFile(file) {
+                try {
+                    // Reset tampilan sebelumnya & tampilkan progress bar
+                    dropZoneSection.classList.add('hidden');
+                    resultSection.classList.add('hidden');
+                    progressSection.classList.remove('hidden');
+                    
+                    progressBar.style.width = '0%';
+                    progressPercent.textContent = '0%';
+                    progressStatus.textContent = `Membaca "${file.name}"...`;
+
+                    const mime = file.type || 'application/octet-stream';
+                    const isLarge = file.size > LARGE_FILE_THRESHOLD;
+
+                    const reader = new FileReader();
+
+                    // Pantau progres pembacaan file
+                    reader.onprogress = (event) => {
+                        if (event.lengthComputable) {
+                            const percent = Math.round((event.loaded / event.total) * 100);
+                            progressBar.style.width = `${percent}%`;
+                            progressPercent.textContent = `${percent}%`;
+                        }
+                    };
+
+                    reader.onload = (event) => {
+                        progressBar.style.width = '100%';
+                        progressPercent.textContent = '100%';
+                        progressStatus.textContent = 'Menyelesaikan konversi...';
+
+                        // Beri jeda singkat agar animasi 100% terlihat mulus
+                        setTimeout(() => {
+                            const resultDataUrl = event.target.result;
+                            const commaIndex = resultDataUrl.indexOf(',');
+                            const rawBase64 = commaIndex !== -1 ? resultDataUrl.slice(commaIndex + 1) : resultDataUrl;
+
+                            // Simpan ke state
+                            currentState = {
+                                fileName: file.name,
+                                mimeType: mime,
+                                originalSize: file.size,
+                                dataUrl: resultDataUrl,
+                                rawBase64: rawBase64,
+                                activeFormat: 'dataurl',
+                                isLargeFile: isLarge
+                            };
+
+                            // Update UI Metadata
+                            metaFileName.textContent = file.name;
+                            metaFileName.title = file.name;
+                            metaMimeType.textContent = mime;
+                            metaOriginalSize.textContent = formatBytes(file.size);
+                            metaBase64Size.textContent = formatBytes(new Blob([resultDataUrl]).size);
+
+                            // Tampilkan/sembunyikan peringatan file besar
+                            if (isLarge) {
+                                largeFileWarning.classList.remove('hidden');
+                            } else {
+                                largeFileWarning.classList.add('hidden');
+                            }
+
+                            // Render pratinjau otomatis jika didukung
+                            renderPreview(file, resultDataUrl, mime);
+
+                            // Set tombol format aktif ke default ('dataurl')
+                            setActiveFormatButton('dataurl');
+                            updateOutputDisplay();
+
+                            // Tampilkan hasil & sembunyikan loading
+                            progressSection.classList.add('hidden');
+                            resultSection.classList.remove('hidden');
+                            showToast('File berhasil dikonversi ke Base64!');
+                        }, 200);
+                    };
+
+                    reader.onerror = () => {
+                        progressSection.classList.add('hidden');
+                        dropZoneSection.classList.remove('hidden');
+                        showToast('Gagal membaca file. Silakan coba lagi.');
+                    };
+
+                    reader.readAsDataURL(file);
+                } catch (error) {
+                    console.error('Error saat memproses file:', error);
+                    progressSection.classList.add('hidden');
+                    dropZoneSection.classList.remove('hidden');
+                    showToast('Terjadi kesalahan tak terduga saat memproses file.');
+                }
+            }
+
+            // Fungsi Render Pratinjau Otomatis (Gambar, Audio, Video, Teks)
+            function renderPreview(file, dataUrl, mime) {
+                previewContainer.innerHTML = '';
+                
+                if (mime.startsWith('image/')) {
+                    previewCard.classList.remove('hidden');
+                    previewBadge.textContent = 'Pratinjau Gambar';
+                    
+                    const img = document.createElement('img');
+                    img.src = dataUrl;
+                    img.alt = file.name;
+                    img.className = 'max-h-72 w-auto max-w-full rounded-xl object-contain shadow-lg';
+                    previewContainer.appendChild(img);
+
+                } else if (mime.startsWith('audio/')) {
+                    previewCard.classList.remove('hidden');
+                    previewBadge.textContent = 'Pratinjau Audio';
+                    
+                    const audio = document.createElement('audio');
+                    audio.controls = true;
+                    audio.src = dataUrl;
+                    audio.className = 'w-full max-w-md';
+                    previewContainer.appendChild(audio);
+
+                } else if (mime.startsWith('video/')) {
+                    previewCard.classList.remove('hidden');
+                    previewBadge.textContent = 'Pratinjau Video';
+                    
+                    const video = document.createElement('video');
+                    video.controls = true;
+                    video.src = dataUrl;
+                    video.className = 'max-h-80 w-auto max-w-full rounded-xl';
+                    previewContainer.appendChild(video);
+
+                } else if (
+                    mime.startsWith('text/') || 
+                    mime === 'application/json' || 
+                    mime === 'application/xml' || 
+                    mime === 'application/javascript' ||
+                    file.name.match(/\.(txt|md|csv|json|xml|html|css|js|ts|py|sql|log)$/i)
+                ) {
+                    previewCard.classList.remove('hidden');
+                    previewBadge.textContent = 'Pratinjau Teks';
+                    
+                    const textReader = new FileReader();
+                    textReader.onload = (e) => {
+                        let textContent = e.target.result || '';
+                        if (textContent.length > 5000) {
+                            textContent = textContent.substring(0, 5000) + '\n\n... [Pratinjau teks dipotong setelah 5.000 karakter] ...';
+                        }
+                        const pre = document.createElement('pre');
+                        pre.className = 'w-full max-h-64 overflow-auto text-left font-mono text-xs text-neutral-300 whitespace-pre-wrap break-words p-2';
+                        pre.textContent = textContent;
+                        previewContainer.appendChild(pre);
+                    };
+                    // Baca hanya 15KB pertama untuk pratinjau teks agar cepat
+                    textReader.readAsText(file.slice(0, 15360));
+                } else {
+                    // Sembunyikan kartu pratinjau untuk file biner seperti ZIP, EXE, dll.
+                    previewCard.classList.add('hidden');
+                }
+            }
+
+            // Fungsi Menghasilkan String Lengkap Sesuai Format Pilihan
+            function getFormattedString() {
+                const { dataUrl, rawBase64, mimeType, fileName, activeFormat } = currentState;
+                const safeFileName = escapeHtml(fileName);
+
+                switch (activeFormat) {
+                    case 'raw':
+                        return rawBase64;
+                    
+                    case 'html':
+                        if (mimeType.startsWith('image/')) {
+                            return `<img src="${dataUrl}" alt="${safeFileName}" />`;
+                        } else if (mimeType.startsWith('audio/')) {
+                            return `<audio controls src="${dataUrl}"></audio>`;
+                        } else if (mimeType.startsWith('video/')) {
+                            return `<video controls src="${dataUrl}"></video>`;
+                        } else if (mimeType === 'application/pdf') {
+                            return `<iframe src="${dataUrl}" width="100%" height="600px" title="${safeFileName}"></iframe>`;
+                        } else {
+                            return `<a href="${dataUrl}" download="${safeFileName}">Unduh ${safeFileName}</a>`;
+                        }
+                    
+                    case 'css':
+                        return `background-image: url('${dataUrl}');`;
+                    
+                    case 'dataurl':
+                    default:
+                        return dataUrl;
+                }
+            }
+
+            // Memperbarui Tampilan Textarea & Deskripsi Format
+            function updateOutputDisplay() {
+                const fullOutput = getFormattedString();
+                const totalChars = fullOutput.length;
+
+                // Update judul & deskripsi format
+                const formatMeta = {
+                    dataurl: {
+                        title: 'Hasil Data URL Lengkap',
+                        desc: 'Mencakup prefix tipe MIME dan encoding Base64. Siap untuk atribut src atau href.'
+                    },
+                    raw: {
+                        title: 'Hasil Raw Base64 String',
+                        desc: 'Hanya string murni hasil encoding Base64 tanpa awalan data:...;base64,.'
+                    },
+                    html: {
+                        title: 'Kode Tag HTML Siap Pakai',
+                        desc: 'Elemen HTML otomatis yang disesuaikan dengan jenis file yang Anda unggah.'
+                    },
+                    css: {
+                        title: 'Properti CSS Background URL',
+                        desc: 'Siap ditempel langsung ke dalam aturan stylesheet CSS Anda.'
+                    }
+                };
+
+                outputTitle.textContent = formatMeta[currentState.activeFormat].title;
+                outputDesc.textContent = formatMeta[currentState.activeFormat].desc;
+
+                // Cegah lag browser jika string terlalu panjang saat dirender di textarea
+                if (totalChars > MAX_PREVIEW_CHARS) {
+                    outputTextarea.value = fullOutput.substring(0, MAX_PREVIEW_CHARS) + 
+                        `\n\n... [TAMPILAN DIPOTONG UNTUK PERFORMA BROWSER — TOTAL ${totalChars.toLocaleString('id-ID')} KARAKTER. GUNAKAN TOMBOL "SALIN" ATAU "UNDUH .TXT" UNTUK DATA LENGKAP] ...`;
+                } else {
+                    outputTextarea.value = fullOutput;
+                }
+
+                charCountInfo.textContent = `${totalChars.toLocaleString('id-ID')} karakter`;
+            }
+
+            // Mengatur Gaya Tombol Format Aktif
+            function setActiveFormatButton(selectedFormat) {
+                formatButtons.forEach(btn => {
+                    if (btn.dataset.format === selectedFormat) {
+                        btn.className = 'format-btn active px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium border transition-all duration-200 text-center cursor-pointer bg-white text-black border-white shadow-[0_0_20px_rgba(255,255,255,0.2)]';
+                    } else {
+                        btn.className = 'format-btn px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium border transition-all duration-200 text-center cursor-pointer bg-white/[0.05] text-neutral-300 border-white/[0.15] hover:bg-white/[0.1] hover:text-white';
+                    }
+                });
+            }
+
+            // Event Listener Pemilihan Format Output
+            formatButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const selectedFormat = btn.dataset.format;
+                    if (selectedFormat !== currentState.activeFormat) {
+                        currentState.activeFormat = selectedFormat;
+                        setActiveFormatButton(selectedFormat);
+                        updateOutputDisplay();
+                    }
+                });
+            });
+
+            // Tombol Salin (Copy) menggunakan fallback kompatibel iframe
+            copyBtn.addEventListener('click', () => {
+                const fullTextToCopy = getFormattedString();
+                if (!fullTextToCopy) return;
+
+                try {
+                    // Buat elemen textarea sementara di luar layar agar menyalin 100% teks penuh (meskipun pratinjau dipotong)
+                    const tempTextArea = document.createElement('textarea');
+                    tempTextArea.value = fullTextToCopy;
+                    tempTextArea.style.position = 'fixed';
+                    tempTextArea.style.left = '-9999px';
+                    tempTextArea.style.top = '0';
+                    document.body.appendChild(tempTextArea);
+                    
+                    tempTextArea.focus();
+                    tempTextArea.select();
+                    
+                    const successful = document.execCommand('copy');
+                    document.body.removeChild(tempTextArea);
+
+                    if (successful) {
+                        const originalText = copyBtnText.textContent;
+                        copyBtnText.textContent = 'Tersalin!';
+                        showToast('Kode lengkap berhasil disalin ke clipboard!');
+                        
+                        setTimeout(() => {
+                            copyBtnText.textContent = originalText;
+                        }, 2000);
+                    } else {
+                        showToast('Gagal menyalin otomatis. Silakan gunakan Unduh .txt.');
+                    }
+                } catch (err) {
+                    console.error('Gagal menyalin:', err);
+                    showToast('Browser membatasi penyalinan teks berukuran sangat besar. Gunakan Unduh .txt.');
+                }
+            });
+
+            // Tombol Unduh .txt
+            downloadTxtBtn.addEventListener('click', () => {
+                const fullText = getFormattedString();
+                if (!fullText) return;
+
+                try {
+                    const blob = new Blob([fullText], { type: 'text/plain;charset=utf-8' });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    
+                    const baseFileName = currentState.fileName.replace(/\.[^/.]+$/, '') || 'output';
+                    a.href = url;
+                    a.download = `${baseFileName}_${currentState.activeFormat}_base64.txt`;
+                    
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    URL.revokeObjectURL(url);
+
+                    showToast('File .txt berhasil diunduh!');
+                } catch (err) {
+                    console.error('Gagal mengunduh file:', err);
+                    showToast('Gagal membuat file unduhan.');
+                }
+            });
+
+            // Tombol Reset / Hapus File
+            resetBtn.addEventListener('click', () => {
+                currentState = {
+                    fileName: '',
+                    mimeType: '',
+                    originalSize: 0,
+                    dataUrl: '',
+                    rawBase64: '',
+                    activeFormat: 'dataurl',
+                    isLargeFile: false
+                };
+
+                fileInput.value = '';
+                outputTextarea.value = '';
+                previewContainer.innerHTML = '';
+                
+                resultSection.classList.add('hidden');
+                progressSection.classList.add('hidden');
+                previewCard.classList.add('hidden');
+                largeFileWarning.classList.add('hidden');
+                dropZoneSection.classList.remove('hidden');
+
+                showToast('Siap untuk mengonversi file baru.');
+            });
+        });
+    </script>
 </body>
 </html>
